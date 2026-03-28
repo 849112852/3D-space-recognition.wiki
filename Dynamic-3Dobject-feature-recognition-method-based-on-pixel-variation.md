@@ -11,14 +11,14 @@ models, which present the following limitations:
 • Dependency on Object Attribute Recognition: Traditional methods require pre-training on object categories and textures, resulting in poor generalization and significant performance degradation in novel scenes.
 • Limited Dynamic Adaptability: Fixed region segmentation strategies cannot accommodate variations in camera pose (e.g., tilt, rotation), leading to loss of critical information.
 To address these challenges, this paper proposes a dynamic 3D object Feature recognition method based on pixel change analysis. The method achieves rapid identification and 3D modeling of convex, concave, and planar objects through a time-sliced focusing strategy, analysis of pixel variation patterns during continuous camera displacement, and a dynamic region segmentation strategy aligned with the vertical plumb line.
-#2. Related Work 
-##2.1. Stereo Vision-Based Methods 
+# 2. Related Work 
+## 2.1. Stereo Vision-Based Methods 
 Stereo vision obtains disparity information via binocular or multi-view cameras to calculate object depth. Representative works include the SGM (Semi-Global Matching)[9] algorithm and deep learning-based stereo matching networks (e.g., PSMNet, GC-Net). However, these methods rely on accurate camera calibration and feature matching, tend to fail in texture-less or repeated-texture regions, and have high computational complexity. 
-##2.2. Optical Flow-Based Methods 
+## 2.2. Optical Flow-Based Methods 
 Optical flow[6] methods estimate scene structure by analyzing pixel motion between consecutive frames, such as the Lucas-Kanade algorithm and FlowNet series networks. Nevertheless, optical flow is sensitive to illumination variations and fast motion, and only provides relative motion information, making it difficult to directly infer 3D characteristics of objects (convex, concave, planar). 
-##2.3. Deep Learning-Based Monocular Depth Estimation 
+## 2.3. Deep Learning-Based Monocular Depth Estimation 
 In recent years, deep learning methods (e.g., Monodepth, DORN) have achieved remarkable progress in monocular depth estimation. Nonetheless, these methods heavily depend on large-scale labeled datasets, incur high training and inference costs, and have limited generalization ability for unseen object categories. 
-##2.4. Structure from Motion (SfM)-Based Methods 
+## 2.4. Structure from Motion (SfM)-Based Methods 
 SfM reconstructs 3D scenes by analyzing camera motion trajectories and feature point matching, such as ORB-SLAM, COLMAP, etc. Although SfM performs well in static scenes, its performance is limited in dynamic environments or scenes lacking distinct feature points, and it requires a long initialization time. In summary, existing methods struggle to achieve a balance among real-time performance, generalization ability, and hardware cost. The method proposed in this paper abandons dependence on object attribute recognition and deep learning models, directly employs the laws of pixel changes caused by camera displacement, and realizes rapid recognition of 3D object characteristics through lightweight computation. 
 ##2.5. Main Contributions 
 1. A 3D object characteristic recognition method based on pixel variation is proposed, which requires no deep learning models or object attribute training, and directly judges the convex, concave, and planar properties of objects through the increasing/decreasing patterns of pixel differences;
@@ -26,8 +26,8 @@ SfM reconstructs 3D scenes by analyzing camera motion trajectories and feature p
 3. A segmented focusing method is presented, which dynamically adjusts the focus point during continuous camera displacement to ensure the comparability of consecutive frames and improve the accuracy of pixel variation calculation; 
 4. The pixel offset laws between different regions (left, middle, right) and different object characteristics (convex, concave, planar) are systematically analyzed, and a quantitative relationship between pixel variation and object distance is established; 
 5. The method can simultaneously solve visual deception problems such as mirror illusions and water surface reflections, providing robust perception capability for unmanned navigation systems. 
-#3. System Architecture and Core Principles 
-##3.1. System Architecture Overview 
+# 3. System Architecture and Core Principles 
+## 3.1. System Architecture Overview 
 The proposed image acquisition and 3D perception system comprises two primary subsystems: 
 hardware and algorithm. The overall architecture is illustrated in Figure 1: 
 1 camera, 2 rotating motors, 3 firmware for dual degree of freedom rotating mechanism, 4 gravity 
@@ -48,7 +48,7 @@ Figure 2. Dynamic Region Segmentation Module.
 3. Pixel Change Calculation Module: Compares pixel differences between current and previous frames, extracting and stratifying color differences. 
 4. Object Feature Recognition Module: Determines object properties (convex, concave, planar) based on pixel change patterns; 
 5. 3D Modeling and Localization Module: Combines object properties and distance information to construct 3D spatial models and output object positions and contours.
-##3.2. Core Principles 
+## 3.2. Core Principles 
 3.2.1. Pixel Change Pattern Analysis 
 When a camera moves continuously along a straight trajectory, different object types exhibit specific geometric patterns in the image. Let C denote the camera’s initial position, C1 the position after movement, and S the displacement vector. For an object in 3D space, its projection on the image plane changes with camera displacement. 
 1. Planar Objects: Vertical edges of planar objects undergo angular offset in consecutive frames. Specifically, vertical edges in the left region shift rightward, those in the right region shift leftward, and object height in the center region increases. The offset angle θ is inversely proportional to object distance S (Figure 3): 
@@ -68,10 +68,9 @@ method (Figure 6):
 1. Environmental Feature Analysis: Based on current scene depth distribution, focusing distances are divided into three intervals: near-field (0-2m), mid-field (2-5m), and far-field (5m and beyond). 
 2. Dynamic Focus Point Adjustment: Within each time segment t, the camera continuously focuses on a specific distance interval. When platform displacement exceeds threshold ∆S, focus switches to the next distance interval. 
 3. Inter-Frame Association: Focus distance and platform position (x, y) are recorded for each frame to ensure compared frames focus on the same spatial area, avoiding errors from depth-of-field changes. 
-#4. 3D Object Feature Recognition Algorithm 
-##4.1. Algorithm Workflow 
+# 4. 3D Object Feature Recognition Algorithm 
+## 4.1. Algorithm Workflow 
 The proposed 3D object feature recognition algorithm comprises the following steps (Figure 7):
-
 
 
 
